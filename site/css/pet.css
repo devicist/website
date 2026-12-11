@@ -330,6 +330,20 @@
   margin: 0 auto;
 }
 
+.pet-page-viz {
+  width: 240px;
+  margin: 32px auto 22px;
+  padding: 0;
+}
+
+.pet-page-viz video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1080 / 1920;
+  object-fit: contain;
+  background: #000;
+}
+
 .pet-page-concept-caption {
   margin: 8px 0 0;
   font-size: 0.75rem;
@@ -390,4 +404,97 @@
   .pet-page-viz img {
     max-width: 100%;
   }
+
+  .pet-page-viz {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Desktop: larger portrait media (short videos, conference photos, gaits video) */
+@media (min-width: 641px) {
+  .pet-page-shorts,
+  .pet-page-conference-wrap,
+  .pet-page-viz {
+    width: 320px;
+  }
+}
+
+/* Gaits video: playbar shown on mouseover, focus, or touch */
+.pet-page-viz-player {
+  position: relative;
+}
+
+.pet-page-viz-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 10px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pet-page-viz-player:hover .pet-page-viz-bar,
+.pet-page-viz-player:focus-within .pet-page-viz-bar,
+.pet-page-viz-player-active .pet-page-viz-bar {
+  opacity: 1;
+}
+
+.pet-page-viz-play {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.pet-page-viz-seek {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pet-page-viz-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.pet-page-viz-seek::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.pet-page-viz-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+}
+
+.pet-page-viz-seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
 }
