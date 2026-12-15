@@ -48,10 +48,14 @@
   object-position: top;
 }
 
-.pet-page-shorts {
+.pet-page-shorts-wrap {
   grid-area: shorts;
   width: 240px;
   margin: 32px auto 22px;
+}
+
+.pet-page-shorts {
+  width: 100%;
   position: relative;
   aspect-ratio: 0.667;
   overflow: hidden;
@@ -396,7 +400,7 @@
     margin-top: 32px;
   }
 
-  .pet-page-shorts {
+  .pet-page-shorts-wrap {
     width: 100%;
     margin: 0 0 22px;
   }
@@ -413,7 +417,7 @@
 
 /* Desktop: larger portrait media (short videos, conference photos, gaits video) */
 @media (min-width: 641px) {
-  .pet-page-shorts,
+  .pet-page-shorts-wrap,
   .pet-page-conference-wrap,
   .pet-page-viz {
     width: 320px;
